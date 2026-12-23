@@ -5,10 +5,7 @@
   var inSeason = (m === 11 && d >= 15) || (m === 0 && d <= 7);
   if (!inSeason && !/[?&]holiday=1/.test(location.search)) return;
 
-  var newYear = (m === 0) ? now.getFullYear() : now.getFullYear() + 1;
-  var line = (m === 0)
-    ? 'Happy New Year!'
-    : 'Merry Christmas and a Happy New Year!';
+  var line = 'Merry Christmas and a Happy New Year!';
 
   var css = document.createElement('style');
   css.textContent =
