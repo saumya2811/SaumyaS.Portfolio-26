@@ -7,8 +7,8 @@
 
   var newYear = (m === 0) ? now.getFullYear() : now.getFullYear() + 1;
   var line = (m === 0)
-    ? 'Happy New Year! Wishing you a wonderful ' + newYear + '.'
-    : 'Happy holidays! Merry Christmas and a happy New Year.';
+    ? 'Happy New Year!'
+    : 'Merry Christmas and a Happy New Year!';
 
   var css = document.createElement('style');
   css.textContent =
