@@ -409,5 +409,5 @@ d.addEventListener('toggle',function(){if(d.open){dds.forEach(function(o){if(o!=
 function fit(){dds.forEach(function(d){var g=d.closest('.co-grid'),b=d.querySelector('.more-body');if(!g||!b)return;g.style.marginBottom=(d.open&&window.innerWidth>900)?(b.offsetHeight+24)+'px':''})}window.addEventListener('resize',fit);if(window.ResizeObserver){var ro=new ResizeObserver(fit);dds.forEach(function(d){var b=d.querySelector('.more-body');if(b)ro.observe(b)})}
 document.addEventListener('click',function(e){if(window.innerWidth<=900)return;dds.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false})});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')dds.forEach(function(d){d.open=false})});})();</script>
-<script src="/holiday.js?v=7" defer></script>
+<script src="/holiday.js?v=6" defer></script>
 </body></html>
