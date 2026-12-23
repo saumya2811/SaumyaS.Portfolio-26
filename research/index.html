@@ -553,4 +553,5 @@ var label=(y===2027)?'Last year':'In 2026';
 function go(){if(w.classList.contains('fix'))return;var n=document.createElement('span');n.className='when-new';n.textContent=label;w.appendChild(n);w.classList.add('fix')}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(go,400);io.disconnect()}})},{threshold:1});io.observe(w)}else{go()}
 })();</script>
+<script src="/holiday.js" defer></script>
 </body></html>
