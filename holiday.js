@@ -44,10 +44,10 @@
 
   var css = document.createElement('style');
   css.textContent =
-    '.led{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:#0E1116;border-bottom:3px solid #1E2530;padding:8px 0;overflow:hidden}' +
+    '.led{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:#0E1116;border-bottom:2px solid #1E2530;padding:4px 0;overflow:hidden}' +
     '.led canvas{display:block;width:100%}' +
-    '.led button{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:24px;height:24px;border:0;border-radius:50%;' +
-    'background:rgba(255,255,255,.14);color:#fff;font:400 16px/1 sans-serif;cursor:pointer}' +
+    '.led button{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:20px;height:20px;border:0;border-radius:50%;' +
+    'background:rgba(255,255,255,.14);color:#fff;font:400 14px/1 sans-serif;cursor:pointer}' +
     '.led button:hover{background:rgba(255,255,255,.26)}' +
     '.snow{position:fixed;inset:0;pointer-events:none;z-index:60}';
   document.head.appendChild(css);
@@ -70,7 +70,7 @@
     var g2 = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, pitch, rows = 9;
     var palette = ['#FF4D4D', '#FFC94D', '#4DDB7A'];
     function size() {
-      pitch = window.innerWidth < 600 ? 5 : 7;
+      pitch = window.innerWidth < 600 ? 3.5 : 4.5;
       W = wrap.clientWidth; H = rows * pitch;
       cv.style.height = H + 'px';
       cv.width = W * dpr; cv.height = H * dpr;
@@ -90,7 +90,7 @@
         for (var y = 0; y < rows; y++) {
           var lit = y > 0 && y < 8 && col[y - 1];
           g2.beginPath(); g2.arc(x * pitch + pitch / 2, y * pitch + pitch / 2, rad, 0, 6.283);
-          if (lit) { g2.fillStyle = colour; g2.shadowColor = colour; g2.shadowBlur = pitch * 1.2; }
+          if (lit) { g2.fillStyle = colour; g2.shadowColor = colour; g2.shadowBlur = pitch * 0.9; }
           else { g2.fillStyle = 'rgba(255,255,255,0.07)'; g2.shadowBlur = 0; }
           g2.fill();
         }
