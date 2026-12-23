@@ -1,4 +1,4 @@
-/* Holiday banner: a scrolling LED "shop sign" across the top of the page, plus light snowfall.
+/* Christmas theme: scrolling LED "shop sign" banner, snowflakes and a Santa hat, with an on/off switch.
    Runs automatically from 15 Dec to 7 Jan; preview any time with ?holiday=1. */
 (function () {
   var now = new Date(), m = now.getMonth(), d = now.getDate();
@@ -46,13 +46,32 @@
   css.textContent =
     '.led{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:#0E1116;border-bottom:2px solid #1E2530;padding:4px 0;overflow:hidden}' +
     '.led canvas{display:block;width:100%}' +
-    '.led button{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:20px;height:20px;border:0;border-radius:50%;' +
-    'background:rgba(255,255,255,.14);color:#fff;font:400 14px/1 sans-serif;cursor:pointer}' +
-    '.led button:hover{background:rgba(255,255,255,.26)}' +
+    'html.xmas-off .led,html.xmas-off .snow,html.xmas-off .santa-hat{display:none}' +
+    '.xmas-sw{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border:1px solid rgba(19,41,75,.15);border-radius:999px;' +
+    "background:#fff;color:#13294B;font:500 14px/1 'DM Sans','Avenir Next','Segoe UI',sans-serif;cursor:pointer;box-shadow:0 6px 18px -8px rgba(19,41,75,.35)}" +
+    '.xmas-sw .tr{position:relative;width:34px;height:20px;border-radius:999px;background:#C21F2C;transition:background .2s}' +
+    '.xmas-sw .tr::after{content:"";position:absolute;top:2px;left:16px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)}' +
+    'html.xmas-off .xmas-sw .tr{background:#C9CFD8}html.xmas-off .xmas-sw .tr::after{left:2px}' +
     '.snow{position:fixed;inset:0;pointer-events:none;z-index:60}' +
     '.hat-wrap{position:relative;display:inline-block;flex:none;line-height:0}' +
     '.santa-hat{position:absolute;width:104%;left:-10%;top:-52%;transform:rotate(-20deg);transform-origin:30% 80%;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}';
   document.head.appendChild(css);
+
+  // On/off switch for the theme, remembered across visits
+  var root = document.documentElement;
+  function isOff() { return root.classList.contains('xmas-off'); }
+  try { if (localStorage.getItem('xmas-theme') === 'off') root.classList.add('xmas-off'); } catch (e) {}
+  var sw = document.createElement('button');
+  sw.type = 'button'; sw.className = 'xmas-sw';
+  sw.innerHTML = '<span>Christmas theme</span><span class="tr" aria-hidden="true"></span>';
+  function syncSw() { sw.setAttribute('aria-pressed', isOff() ? 'false' : 'true'); }
+  syncSw();
+  sw.addEventListener('click', function () {
+    root.classList.toggle('xmas-off');
+    try { localStorage.setItem('xmas-theme', isOff() ? 'off' : 'on'); } catch (e) {}
+    syncSw();
+  });
+  document.body.appendChild(sw);
 
   // Santa hat on the profile photo, as if the round photo is a head
   var face = document.querySelector('.me img');
@@ -84,18 +103,13 @@
   }
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var hidden = false;
-  try { hidden = sessionStorage.getItem('holiday-seen') === '1'; } catch (e) {}
-
-  if (!hidden) {
+  {
     var wrap = document.createElement('div');
     wrap.className = 'led';
     wrap.setAttribute('role', 'img');
     wrap.setAttribute('aria-label', 'Welcome! Merry Christmas and a Happy New Year!');
     var cv = document.createElement('canvas');
-    var close = document.createElement('button');
-    close.type = 'button'; close.setAttribute('aria-label', 'Close'); close.innerHTML = '&times;';
-    wrap.appendChild(cv); wrap.appendChild(close);
+    wrap.appendChild(cv);
     document.body.insertBefore(wrap, document.body.firstChild);
 
     var g2 = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), W, H, pitch, rows = 9;
@@ -109,9 +123,9 @@
     }
     size(); addEventListener('resize', size);
 
-    var offset = 0, last = 0, running = true;
+    var offset = 0, last = 0;
     function draw(t) {
-      if (!running) return;
+      if (isOff()) { requestAnimationFrame(draw); return; }
       if (!reduce && t - last > 70) { offset = (offset + 1) % cols.length; last = t; }
       g2.shadowBlur = 0; g2.fillStyle = '#0E1116'; g2.fillRect(0, 0, W, H);
       var n = Math.ceil(W / pitch), rad = pitch * 0.34;
@@ -130,10 +144,6 @@
     }
     requestAnimationFrame(draw);
 
-    close.addEventListener('click', function () {
-      running = false; wrap.remove();
-      try { sessionStorage.setItem('holiday-seen', '1'); } catch (e) {}
-    });
   }
 
   if (reduce) return;
@@ -168,6 +178,7 @@
     x2.restore();
   }
   function tick() {
+    if (isOff()) { requestAnimationFrame(tick); return; }
     x2.clearRect(0, 0, SW, SH);
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
