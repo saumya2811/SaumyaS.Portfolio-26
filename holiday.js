@@ -116,8 +116,25 @@
   ssize(); addEventListener('resize', ssize);
   var count = Math.round(Math.min(40, SW / 30));
   for (var k = 0; k < count; k++) {
-    flakes.push({ x: Math.random() * SW, y: Math.random() * SH, r: 1 + Math.random() * 2.2,
-      s: 0.25 + Math.random() * 0.5, w: Math.random() * 6.28, a: 0.35 + Math.random() * 0.4 });
+    flakes.push({ x: Math.random() * SW, y: Math.random() * SH, r: 3 + Math.random() * 4,
+      s: 0.25 + Math.random() * 0.5, w: Math.random() * 6.28, a: 0.4 + Math.random() * 0.4,
+      rot: Math.random() * 6.28, spin: (Math.random() - 0.5) * 0.01 });
+  }
+  function flake(f) {
+    x2.save();
+    x2.translate(f.x, f.y); x2.rotate(f.rot);
+    x2.strokeStyle = 'rgba(150,172,208,' + f.a + ')';
+    x2.lineWidth = f.r > 5 ? 1.2 : 1; x2.lineCap = 'round';
+    x2.beginPath();
+    for (var a = 0; a < 6; a++) {
+      x2.rotate(1.0472);
+      x2.moveTo(0, 0); x2.lineTo(0, -f.r);
+      var b = f.r * 0.55, t = f.r * 0.3;
+      x2.moveTo(0, -b); x2.lineTo(t * 0.8, -b - t);
+      x2.moveTo(0, -b); x2.lineTo(-t * 0.8, -b - t);
+    }
+    x2.stroke();
+    x2.restore();
   }
   function tick() {
     x2.clearRect(0, 0, SW, SH);
@@ -125,8 +142,8 @@
       var f = flakes[i];
       f.y += f.s; f.w += 0.01; f.x += Math.sin(f.w) * 0.3;
       if (f.y > SH + 5) { f.y = -5; f.x = Math.random() * SW; }
-      x2.beginPath(); x2.arc(f.x, f.y, f.r, 0, 6.283);
-      x2.fillStyle = 'rgba(169,186,214,' + f.a + ')'; x2.fill();
+      f.rot += f.spin;
+      flake(f);
     }
     requestAnimationFrame(tick);
   }
