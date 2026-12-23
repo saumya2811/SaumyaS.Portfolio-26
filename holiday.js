@@ -54,7 +54,7 @@
     'html.xmas-off .xmas-sw .tr{background:#C9CFD8}html.xmas-off .xmas-sw .tr::after{left:2px}' +
     '.snow{position:fixed;inset:0;pointer-events:none;z-index:60}' +
     '.hat-wrap{position:relative;display:inline-block;flex:none;line-height:0}' +
-    '.santa-hat{position:absolute;width:104%;left:-10%;top:-52%;transform:rotate(-20deg);transform-origin:30% 80%;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}';
+    '.santa-hat{position:absolute;width:128% !important;height:auto !important;max-width:none;left:-16%;top:-44%;border-radius:0 !important;object-fit:fill !important;transform:rotate(-10deg);transform-origin:50% 90%;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2))}';
   document.head.appendChild(css);
 
   // On/off switch for the theme, remembered across visits
@@ -80,25 +80,10 @@
     hw.className = 'hat-wrap';
     face.parentNode.insertBefore(hw, face);
     hw.appendChild(face);
-    var hat = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    hat.setAttribute('class', 'santa-hat');
-    hat.setAttribute('viewBox', '0 0 120 100');
-    hat.setAttribute('aria-hidden', 'true');
-    hat.innerHTML =
-      '<defs>' +
-      '<linearGradient id="hatRed" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="#E0393E"/><stop offset=".55" stop-color="#C21F2C"/><stop offset="1" stop-color="#8E1420"/></linearGradient>' +
-      '<radialGradient id="fur" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E8EE"/></radialGradient>' +
-      '</defs>' +
-      // cone, flopping over to the right
-      '<path d="M14 70 C 22 40, 42 14, 70 10 C 88 8, 104 18, 108 34 C 100 26, 88 24, 80 30 C 92 42, 100 56, 104 70 Z" fill="url(#hatRed)"/>' +
-      '<path d="M70 10 C 88 8, 104 18, 108 34 C 100 26, 88 24, 80 30" fill="none" stroke="#7A0F1A" stroke-opacity=".35" stroke-width="2"/>' +
-      // pompom
-      '<circle cx="108" cy="38" r="10" fill="url(#fur)"/>' +
-      '<circle cx="104" cy="35" r="3.5" fill="#fff" opacity=".9"/>' +
-      // fur brim, scalloped
-      '<path d="M8 72 Q 6 62, 16 62 Q 22 57, 30 62 Q 38 57, 46 62 Q 54 57, 62 62 Q 70 57, 78 62 Q 86 57, 94 62 Q 102 57, 108 63 Q 116 66, 112 75 Q 114 85, 104 84 Q 96 88, 88 84 Q 80 88, 72 84 Q 64 88, 56 84 Q 48 88, 40 84 Q 32 88, 24 84 Q 14 88, 10 80 Q 4 76, 8 72 Z" fill="url(#fur)"/>' +
-      '<path d="M16 80 Q 60 86, 106 78" fill="none" stroke="#C9D1DC" stroke-width="1.5" opacity=".7"/>';
+    var hat = document.createElement('img');
+    hat.className = 'santa-hat';
+    hat.src = '/img/santa-hat.png';
+    hat.alt = ''; hat.setAttribute('aria-hidden', 'true');
     hw.appendChild(hat);
   }
 
