@@ -180,5 +180,5 @@ footer a{color:inherit}
 (function(){if(!document.querySelector('.show'))return;document.querySelectorAll('.show').forEach(function(w){var sl=w.querySelectorAll('.sl'),cur=w.querySelector('.cur'),i=0;function go(n){sl[i].classList.remove('on');i=(n+sl.length)%sl.length;sl[i].classList.add('on');cur.textContent=i+1;}w.querySelector('.prev').addEventListener('click',function(){go(i-1)});w.querySelector('.next').addEventListener('click',function(){go(i+1)});});})();
 </script>
 <script>try{var f=sessionStorage.getItem('front');if(f==='/portfolio/'||f==='/research/'){[].forEach.call(document.querySelectorAll('a.back'),function(a){a.href=f+'#work'})}}catch(e){}</script>
-<script src="/holiday.js?v=4" defer></script>
+<script src="/holiday.js?v=5" defer></script>
 </body></html>
