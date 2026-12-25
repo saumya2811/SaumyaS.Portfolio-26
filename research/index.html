@@ -363,7 +363,7 @@ footer a{color:inherit}
 .work-h a{display:inline-flex;align-items:center;gap:12px;color:var(--navy)}
 .work-h a svg{width:22px;height:22px;fill:none;stroke:var(--brown);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
 .work-h a:hover svg{transform:translateY(3px)}
-#work .wk-l + .co,#work .co:first-of-type{border-top:0;padding-top:20px}
+#work .co:first-of-type{border-top:0;padding-top:20px}
 html{scroll-behavior:smooth}
 .co-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;align-items:start;margin-top:8px}
 .co-cards .proj-card:first-child{margin-top:12px}
@@ -405,7 +405,16 @@ html{scroll-behavior:smooth}
 .dom{font-size:14px;font-weight:400;color:var(--soft);margin-left:4px;letter-spacing:0}
 .pt-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.pt-row img{display:block;width:100%;height:auto !important;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--sage);border-radius:6px}.pt-cap{font-size:12.5px;line-height:1.5;color:var(--soft);margin:6px 0 0 !important}@media (max-width:520px){.pt-row{grid-template-columns:minmax(0,1fr)}}
 .research{margin-top:24px !important;margin-bottom:96px}
-.wk-l{font-size:15px;font-weight:500;color:var(--brown);margin:16px 0 0}.wk-sel{margin-top:40px;padding-top:32px;border-top:1px solid var(--sage)}#work .wk-l + .co{border-top:0;padding-top:12px;margin-top:0}
+#education > .work-h h2,#work > .work-h h2{font-size:36px;line-height:1.2}
+#work > .work-h{border-top:3px solid var(--navy);padding:32px 0 0}
+#work .now{margin-top:28px;padding:26px 32px 30px;border:1.5px solid var(--navy);border-radius:12px;background:#fff;box-shadow:0 14px 34px -22px rgba(19,41,75,.45)}
+#work .now .co{border-top:0;padding:0;margin:0}
+#work .now .co > h2{font-size:22px}
+.now-tag{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;font-weight:500;line-height:1.5}
+.wk-sel{font-family:var(--head);font-size:24px;font-weight:600;line-height:1.3;color:var(--navy);margin:72px 0 0}
+#work .wk-sel + .co{border-top:0;padding-top:20px;margin-top:0}
+#work .wk-sel ~ .co + .co{margin-top:28px;padding-top:36px}
+@media (max-width:760px){#education > .work-h h2,#work > .work-h h2{font-size:30px}#work .now{padding:20px 18px 22px}#work .now .co-grid{gap:4px}.wk-sel{margin-top:56px}}
 #education .edu-grid .deg{margin-top:26px}
 .research .co.edu + .co.edu{border-top:1px solid #E6DCC8 !important;padding-top:28px !important}
 .ri{margin:12px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.7;max-width:860px}
@@ -474,7 +483,8 @@ html{scroll-behavior:smooth}
 
 <div id="work">
 <header class="work-h"><h2><a href="#work">Industry work <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M4 9.5l4 4 4-4"/></svg></a></h2></header>
-<p class="wk-l">Current</p>
+<div class="now">
+<p class="now-tag">Current</p>
 
 <section class="co">
   <h2>My work at <a href="https://srotabio.com/" target="_blank" rel="noopener">SrotaBio</a> <span class="dom">(healthcare)</span></h2>
@@ -494,7 +504,8 @@ html{scroll-behavior:smooth}
 </div></details></aside></div>
 </section>
 
-<p class="wk-l wk-sel">Selected projects</p>
+</div>
+<h3 class="wk-sel">Selected projects</h3>
 <section class="co">
   <h2>My work at <a href="https://wayground.com" target="_blank" rel="noopener">Wayground</a> / formerly Quizizz <span class="dom">(edtech)</span></h2>
   <p class="what">A supplemental curriculum platform that teachers in 90% of US schools use for instruction, reviews and assessments.</p>
