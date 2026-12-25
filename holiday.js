@@ -46,6 +46,7 @@
   css.textContent =
     '.led{position:sticky;top:0;z-index:50;width:100vw;margin-left:calc(50% - 50vw);background:#0E1116;border-bottom:2px solid #1E2530;padding:4px 0;overflow:hidden}' +
     '.led canvas{display:block;width:100%}' +
+    '@media (max-width:760px){.has-hat .led{margin-bottom:20px}}' +
     'html:not(.xmas-off){scroll-padding-top:56px}' +
     'html.xmas-off .led,html.xmas-off .snow,html.xmas-off .santa-hat{display:none}' +
     '.xmas-sw{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border:1px solid rgba(19,41,75,.15);border-radius:999px;' +
@@ -79,6 +80,7 @@
   if (face) {
     var hw = document.createElement('span');
     hw.className = 'hat-wrap';
+    root.classList.add('has-hat');
     face.parentNode.insertBefore(hw, face);
     hw.appendChild(face);
     var hat = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
