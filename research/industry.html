@@ -412,14 +412,23 @@ html{scroll-behavior:smooth}
 #education .co.edu.ints > h2{font-size:24px}
 @media (max-width:760px){#education .co.edu.ms{padding:22px 18px 24px}.research .co.edu.ms + .co.edu.ints{margin-top:44px}}
 #work > .work-h{border-top:3px solid var(--navy);padding:32px 0 0}
-#work .now{margin-top:28px;padding:26px 32px 30px;border:1.5px solid var(--navy);border-radius:12px;background:#fff;box-shadow:0 14px 34px -22px rgba(19,41,75,.45)}
+#work .now{margin-top:32px;padding:48px 0 52px;background:#FAF6EE;box-shadow:0 0 0 100vmax #FAF6EE;clip-path:inset(0 -100vmax)}
 #work .now .co{border-top:0;padding:0;margin:0}
-#work .now .co > h2{font-size:22px}
-.now-tag{display:inline-block;margin:0 0 12px;padding:4px 12px;border-radius:999px;background:var(--navy);color:#fff;font-size:13px;font-weight:500;line-height:1.5}
+#work .now .co > h2{font-size:30px;line-height:1.25;margin-bottom:8px}
+#work .now .co > .what{font-size:16px}
+.now-tag{margin:0 0 8px;font-size:15px;font-weight:500;color:var(--brown)}
+#work .now .co-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"t i" "m i";grid-template-rows:auto 1fr;gap:20px 56px;margin-top:28px}
+#work .now .co-cards{grid-area:t}#work .now .co-more{grid-area:m;padding-top:0}
+.feat{display:block;color:var(--navy) !important;text-decoration:none}
+.feat-t{display:block;font-family:var(--head);font-weight:600;font-size:22px;line-height:1.4}
+.feat-c{display:inline-block;margin-top:20px;padding:10px 18px;border-radius:6px;background:var(--navy);color:#fff;font-size:15px;font-weight:500;line-height:1.4}
+.feat:hover .feat-c{background:#1E3F70}
+.feat-img{grid-area:i;display:block;border-radius:10px;overflow:hidden;border:1px solid #E6DCC8;background:#fff;box-shadow:0 22px 44px -26px rgba(19,41,75,.5)}
+.feat-img img{display:block;width:100%;height:auto;aspect-ratio:16/6.6;object-fit:cover;object-position:left top}
 .wk-sel{font-family:var(--head);font-size:24px;font-weight:600;line-height:1.3;color:var(--navy);margin:72px 0 0}
 #work .wk-sel + .co{border-top:0;padding-top:20px;margin-top:0}
 #work .wk-sel ~ .co + .co{margin-top:28px;padding-top:36px}
-@media (max-width:760px){#education > .work-h h2,#work > .work-h h2{font-size:30px}#work .now{padding:20px 18px 22px}#work .now .co-grid{gap:4px}.wk-sel{margin-top:56px}}
+@media (max-width:760px){#education > .work-h h2,#work > .work-h h2{font-size:30px}.wk-sel{margin-top:56px}}
 #education .edu-grid .deg{margin-top:26px}
 .research .co.edu + .co.edu{border-top:1px solid #E6DCC8 !important;padding-top:28px !important}
 .ri{margin:12px 0 0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.7;max-width:860px}
@@ -434,7 +443,8 @@ html{scroll-behavior:smooth}
 #work > .work-h{border-top:0;padding-top:20px}
 #work > .work-h h1{font-size:36px;line-height:1.2;margin:0}
 .top{padding-top:32px}.top .back{color:var(--soft);font-size:15px}.top .back:hover{color:var(--navy)}
-@media (max-width:760px){#work > .work-h h1{font-size:30px}}
+@media (max-width:760px){#work > .work-h h1{font-size:30px}#work .now{padding:34px 0 36px}#work .now .co > h2{font-size:25px}.feat-t{font-size:20px}}
+@media (max-width:900px){#work .now .co-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "i" "m";grid-template-rows:none;gap:22px}}
 </style></head><body><div class="col">
 
 <div class="top"><a class="back" href="./">← Back to research</a></div>
@@ -442,14 +452,15 @@ html{scroll-behavior:smooth}
 <div id="work">
 <header class="work-h"><h1>Industry work</h1></header>
 <div class="now">
-<p class="now-tag">Current</p>
+<p class="now-tag">Current work</p>
 
 <section class="co">
   <h2>My work at <a href="https://srotabio.com/" target="_blank" rel="noopener">SrotaBio</a> <span class="dom">(healthcare)</span></h2>
   <p class="what">A 0→1 women's health startup building end-to-end PMOS (PCOS) care in India.</p>
   <div class="co-grid"><div class="co-cards">
-  <a class="proj-card sb" href="../srotabio.html"><span class="pl">Mapping the patient journey, then building and iterating on the internal case management tool to match</span></a>
+  <a class="feat" href="../srotabio.html"><span class="feat-t">Mapping the patient journey, then building and iterating on the internal case management tool to match</span><span class="feat-c">View case study →</span></a>
   </div>
+  <a class="feat-img" href="../srotabio.html" tabindex="-1" aria-hidden="true"><img src="../img/tool/02.jpg" width="1600" height="964" alt=""></a>
   <aside class="co-more"><details class="more-dd"><summary>What else I've been up to at SrotaBio</summary><div class="more-body">
   <p class="wg">I joined as a product and service design consultant. On a small team, I get to wear many hats.</p>
 
