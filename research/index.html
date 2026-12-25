@@ -406,6 +406,11 @@ html{scroll-behavior:smooth}
 .pt-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.pt-row img{display:block;width:100%;height:auto !important;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--sage);border-radius:6px}.pt-cap{font-size:12.5px;line-height:1.5;color:var(--soft);margin:6px 0 0 !important}@media (max-width:520px){.pt-row{grid-template-columns:minmax(0,1fr)}}
 .research{margin-top:24px !important;margin-bottom:96px}
 #education > .work-h h2,#work > .work-h h2{font-size:36px;line-height:1.2}
+#education .co.edu.ms{margin-top:24px;padding:30px 32px 32px;border:1px solid #E6DCC8;border-radius:12px;background:#fff}
+#education .ms .edu-grid .deg{font-size:22px}
+.research .co.edu.ms + .co.edu.ints{border-top:0 !important;margin-top:56px;padding:0 0 28px !important}
+#education .co.edu.ints > h2{font-size:24px}
+@media (max-width:760px){#education .co.edu.ms{padding:22px 18px 24px}.research .co.edu.ms + .co.edu.ints{margin-top:44px}}
 #work > .work-h{border-top:3px solid var(--navy);padding:32px 0 0}
 #work .now{margin-top:28px;padding:26px 32px 30px;border:1.5px solid var(--navy);border-radius:12px;background:#fff;box-shadow:0 14px 34px -22px rgba(19,41,75,.45)}
 #work .now .co{border-top:0;padding:0;margin:0}
@@ -454,7 +459,7 @@ html{scroll-behavior:smooth}
 <div id="education" class="research">
 <header class="work-h"><h2 id="research">Research work</h2></header>
 
-<section class="co edu">
+<section class="co edu ms">
 <div class="edu-grid"><div>
   <h2>B.Tech in Computer Science</h2>
   <p class="what">IIIT Hyderabad · 2019</p>
@@ -469,7 +474,7 @@ html{scroll-behavior:smooth}
 </div>
 </section>
 
-<section class="co edu">
+<section class="co edu ints">
   <h2>Research interests</h2>
   <p>I'm curious about how different kinds of people, and different ways of using AI for social needs, lead to well-being or detrimental outcomes. In particular:</p>
   <ol class="ri">
